@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Resume Screening</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				max-width: 800px;
+				margin: 2rem auto;
+			}
+			textarea {
+				width: 100%;
+				min-height: 140px;
+			}
+			.results {
+				margin-top: 1rem;
+				white-space: pre-wrap;
+			}
+			.btn {
+				padding: 0.5rem 1rem;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>AI Resume Screening</h1>
+		<form id="screenForm">
+			<label>Resume (PDF or DOCX):</label><br />
+			<input
+				type="file"
+				id="resume"
+				name="resume"
+				accept=".pdf,.docx"
+				required
+			/><br /><br />
+
+			<label>Job Description:</label><br />
+			<textarea
+				id="jd"
+				name="job_description"
+				placeholder="Paste job description here..."
+			></textarea
+			><br /><br />
+
+			<label
+				><input type="checkbox" id="use_semantic" /> Use semantic (SBERT)
+				scoring</label
+			><br /><br />
+
+			<button type="submit" class="btn">Analyze</button>
+		</form>
+
+		<div class="results" id="results"></div>
+
+		<script src="app.js"></script>
+	</body>
+</html>
